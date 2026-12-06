@@ -3,10 +3,20 @@ class Solution {
         String ans="";
         for(int i=0;i<words.length;i++){
             String str=words[i];
-            String res=new StringBuilder(str).reverse().toString();
-            if(res.equals(str)){
-             ans+=str;
-             break;
+            int left=0;
+            int right=str.length()-1;
+            boolean ispalindrome=true;
+            while(left<right){
+                if(str.charAt(left)!=str.charAt(right)){
+                    ispalindrome=false;
+                    break;
+                }
+                left++;
+                right--;
+            }
+            if(ispalindrome){
+                ans+=str;
+                break;
             }
         }
         return ans;
